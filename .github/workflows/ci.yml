@@ -1,0 +1,31 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1 - Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 2 - Instalar dependencias
+        run: npm install
+
+      - name: 3 - Ejecutar pruebas
+        run: npm test
+
+      - name: 4 - Construir proyecto
+        run: npm run build
+
+      - name: 5 - Simular despliegue
+        run: echo "Despliegue realizado correctamente en ambiente de pruebas"
